@@ -1,7 +1,7 @@
-import { ButtonHTMLAttributes } from 'react'
+import type { ButtonHTMLAttributes } from 'react'
 import { motion } from 'framer-motion'
 
-type Props = ButtonHTMLAttributes<HTMLButtonElement> & { variant?: 'primary' | 'secondary' | 'ghost' }
+type Props = Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'onDrag'> & { variant?: 'primary' | 'secondary' | 'ghost' }
 
 export default function Button({ variant = 'primary', className = '', ...props }: Props) {
   const variants: Record<NonNullable<Props['variant']>, string> = {

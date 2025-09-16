@@ -7,7 +7,7 @@ export default function EmployerDashboardPage() {
   const { jobs, applicantsByJobId } = useJobs()
   if (!user || user.role !== 'employer') return <p>Please login as an Employer.</p>
 
-  const myJobs = jobs.filter((j) => true) // In mock, show all to simplify
+  const myJobs = jobs // In mock, show all to simplify
 
   return (
     <div>
@@ -36,5 +36,6 @@ export default function EmployerDashboardPage() {
     </div>
   )
 }
+
 
 
